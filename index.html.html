@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Portal do Aluno - Anhembi Morumbi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f3f6f6;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Simulação de tela mobile */
+    .phone {
+      width: 390px;
+      min-height: 100vh;
+      background: #ffffff;
+      display: flex;
+      box-shadow: 0 0 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    /* Sidebar lateral */
+    .sidebar {
+      width: 92px;
+      background: #00a99d;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 8px;
+      gap: 14px;
+    }
+
+    .sidebar img {
+      width: 48px;
+      background: white;
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      opacity: 0.9;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255,255,255,0.18);
+      opacity: 1;
+    }
+
+    .nav-btn.active {
+      background: white;
+      color: #007f77;
+      font-weight: bold;
+      opacity: 1;
+    }
+
+    .icon {
+      font-size: 18px;
+    }
+
+    /* Área principal */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      padding: 16px;
+      border-bottom: 1px solid #e6eeee;
+    }
+
+    .welcome {
+      font-size: 16px;
+      font-weight: bold;
+      color: #00a99d;
+    }
+
+    .welcome small {
+      display: block;
+      color: #666;
+      font-weight: normal;
+      margin-top: 4px;
+    }
+
+    .content {
+      padding: 14px;
+      padding-bottom: 24px;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Cards */
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #e6eeee;
+    }
+
+    .card h3 {
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: #00a99d;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    /* Grid disciplinas */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .disc-card {
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(135deg, #00a99d, #007f77);
+      color: white;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+    }
+
+    .disc-card span {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    ul {
+      padding-left: 18px;
+      line-height: 1.8;
+      font-size: 13px;
+      color: #333;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e0f7f5;
+      color: #007f77;
+      margin-left: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <img src="logo-anhembi.png" alt="Logo">
+
+      <button class="nav-btn active" onclick="openTab('dashboard', this)">
+        <div class="icon">🏠</div>
+        Início
+      </button>
+
+      <button class="nav-btn" onclick="openTab('disciplinas', this)">
+        <div class="icon">📚</div>
+        Discip.
+      </button>
+
+      <button class="nav-btn" onclick="openTab('cursos', this)">
+        <div class="icon">🎓</div>
+        Curso
+      </button>
+
+      <button class="nav-btn" onclick="openTab('notas', this)">
+        <div class="icon">📝</div>
+        Notas
+      </button>
+
+      <button class="nav-btn" onclick="openTab('perfil', this)">
+        <div class="icon">👤</div>
+        Perfil
+      </button>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+
+      <div class="topbar">
+        <div class="welcome">Olá Gustavo Madureiro
+          <small>Portal do Aluno</small>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="tab-content active">
+
+          <div class="card">
+            <h3>Minhas Disciplinas</h3>
+            <p>Atalho rápido para suas matérias atuais</p>
+          </div>
+
+          <div class="grid">
+            <div class="disc-card">
+              <strong>Cálculo I</strong>
+              <span>Prof. Silva</span>
+            </div>
+
+            <div class="disc-card">
+              <strong>Economia</strong>
+              <span>Prof. Marta S. Almeida </span>
+            </div>
+
+            <div class="disc-card">
+              <strong>Análise de Dados</strong>
+              <span>Prof. Renato Lopes</span>
+            </div>
+
+            <div class="disc-card">
+              <strong>Programação</strong>
+              <span>Prof. Lucas R. Santos</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- DISCIPLINAS -->
+        <div id="disciplinas" class="tab-content">
+          <div class="card">
+            <h3>Lista Completa</h3>
+            <ul>
+              <li>Cálculo I <span class="badge">Ativa</span></li>
+              <li>Economia <span class="badge">Ativa</span></li>
+              <li>Análise de Dados <span class="badge">Ativa</span></li>
+              <li>Programação <span class="badge">Ativa</span></li>
+              <li>Banco de Dados <span class="badge">Ativa</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CURSOS -->
+        <div id="cursos" class="tab-content">
+          <div class="card">
+            <h3>Meu Curso</h3>
+            <p>Engenharia da Computação</p>
+            <p>Modalidade: Presencial</p>
+            <p>Turno: Noturno</p>
+          </div>
+        </div>
+
+        <!-- NOTAS -->
+        <div id="notas" class="tab-content">
+          <div class="card">
+            <h3>Notas</h3>
+            <ul>
+              <li>Cálculo I — 8.2</li>
+              <li>Economia — 7.9</li>
+              <li>Análise de Dados — 9.0</li>
+              <li>Programação — 8.7</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- PERFIL -->
+        <div id="perfil" class="tab-content">
+          <div class="card">
+            <h3>Perfil</h3>
+            <p><b>Nome:</b> Gustavo Madureiro</p>
+            <p><b>RA:</b> 123456789</p>
+            <p><b>Status:</b> Regular</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function openTab(tabId, el) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
